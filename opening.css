@@ -1,0 +1,123 @@
+/* The opening is layered separately, so direct links to events still work. */
+.ganesh-opening{display:none}
+.has-ganesh-opening,.has-ganesh-opening body{overflow:hidden;overscroll-behavior:none}
+.has-ganesh-opening .ganesh-opening{display:block}
+.has-ganesh-opening .hero .toran use,.has-ganesh-opening .hero .ornament i,.has-ganesh-opening .hero .motif svg path{animation-play-state:paused}
+.has-ganesh-opening .music{visibility:hidden;pointer-events:none}
+.ganesh-opening{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100svh;min-height:320px;z-index:4;overflow:hidden;background:#3e240f;isolation:isolate;touch-action:none}
+.ganesh-opening:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#2a170d17 0%,transparent 22% 69%,#141719bb 100%);z-index:2}
+.ganesh-scene{width:max(100%,50svh);aspect-ratio:1/2;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);perspective:1000px}
+.ganesh-table,.ganesh-front{position:absolute;inset:0;background:url('media/ganesh-opening.webp') center/100% 100% no-repeat}
+.ganesh-inside{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(4px 10px 7px #34170481);opacity:0}
+.ganesh-front{transform-origin:35% 17.6%}
+.ganesh-paper-copy{position:absolute;top:49.2%;left:14%;width:73%;text-align:center;transform:rotate(-13deg);color:#583017;font:400 clamp(.78rem,3.4vw,1.02rem)/1.48 "Noto Sans Devanagari",Poppins,system-ui,sans-serif}
+.ganesh-paper-copy p:last-child{font:600 .92rem/1.2 var(--display);letter-spacing:.025em}
+.ganesh-ornament{display:block;color:#8c5626;margin:.16rem auto .19rem}
+.opening-button{position:absolute;z-index:3;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%);white-space:nowrap;min-height:54px;padding:.72rem 1.34rem;display:inline-flex;align-items:center;justify-content:center;gap:.77rem;background:linear-gradient(135deg,#2f5c60,#132d3b);color:#fff1d9;border:1px solid #d5c79d9c;border-radius:100px;box-shadow:inset 0 0 0 1px #f7e6bf20,0 6px 22px #1a1b1966;font:500 .96rem/1.2 var(--body);cursor:pointer}
+.opening-button:hover{background:linear-gradient(135deg,#426f70,#234050)}
+.opening-button:focus-visible{outline-color:#ffe1a2}
+.is-flipping .opening-button{opacity:0;pointer-events:none;transition:opacity .14s}
+#names:focus:not(:focus-visible){outline:none}
+@media(prefers-reduced-motion:reduce){
+ .is-flipping .ganesh-front,.is-flipping .ganesh-opening{animation:none}
+}
+
+/* Two connected card motions, then a portrait that expands into the page. */
+.ganesh-clean,.ganesh-insert,.envelope-lining,.envelope-pocket{position:absolute;pointer-events:none}
+.ganesh-clean{inset:0;background:url('media/ganesh-table.webp') center/100% 100% no-repeat;opacity:0;z-index:1}
+.ganesh-inside{z-index:2;transform-origin:50% 49%;backface-visibility:hidden}
+.ganesh-front{z-index:7;transform-origin:50% 49%}
+.envelope-lining,.envelope-pocket{inset:0;width:100%;height:100%;opacity:0}
+.envelope-lining{z-index:3}
+.ganesh-insert{z-index:4;inset:32% 7% 18% 20%;background:#a87d48;border:8px solid #f1d6a1;box-shadow:0 8px 14px #351b1263;opacity:0;overflow:hidden}
+.ganesh-insert img{width:100%;height:100%;display:block;object-fit:cover;object-position:64% 50%}
+.envelope-pocket{z-index:5;filter:drop-shadow(0 -2px 3px #732b1466)}
+.envelope-lid{transform-box:view-box;transform-origin:35% 18%;backface-visibility:hidden}
+.is-flipping .ganesh-opening{animation:ganesh-dissolve 5.65s linear both}
+.is-flipping .ganesh-scene{animation:camera-push 5.65s cubic-bezier(.35,.25,.33,1) both}
+.is-flipping .ganesh-clean{animation:empty-table 5.65s linear both}
+.is-flipping .ganesh-front{clip-path:polygon(0 20.25%,70.31% 15.49%,107% 79.45%,22.18% 86.7%);backface-visibility:hidden;animation:ganesh-front-turn 5.65s ease-in-out both}
+.is-flipping .ganesh-inside{animation:ganesh-back-turn 5.65s ease-in-out both}
+.is-flipping .envelope-lid{animation:lid-lift 5.65s ease-in-out both}
+.is-flipping .envelope-lining{animation:lining-open 5.65s ease-in-out both}
+.is-flipping .ganesh-insert{animation:insert-rise 5.65s cubic-bezier(.24,.65,.25,1) both}
+.is-flipping .envelope-pocket{animation:pocket-clear 5.65s ease-in-out both}
+@keyframes camera-push{
+ 0%,10%{transform:translate(-50%,-50%) scale(1)}
+ 22%,47%{transform:translate(-50%,-50%) scale(1.035)}
+ 68%{transform:translate(-50%,-50%) scale(1.16)}
+ 91%,100%{transform:translate(-50%,-50%) scale(1.045)}
+}
+@keyframes empty-table{0%,10%{opacity:0}13%,100%{opacity:1}}
+@keyframes ganesh-front-turn{
+ 0%,10%{transform:rotateZ(0) rotateY(0deg);opacity:1}
+ 17%{transform:rotateZ(8deg) translateX(-1.2%) rotateY(-29deg);opacity:1}
+ 25%{transform:rotateZ(9deg) translateX(1%) rotateY(-83deg);opacity:1}
+ 28%,100%{transform:rotateZ(8deg) rotateY(-180deg);opacity:0}
+}
+@keyframes ganesh-back-turn{
+ 0%,24%{transform:rotateZ(8deg) rotateY(180deg);opacity:0}
+ 25%{transform:rotateZ(8deg) rotateY(95deg);opacity:1}
+ 34%,100%{transform:rotateZ(0) rotateY(0deg);opacity:1}
+}
+@keyframes lid-lift{
+ 0%,43%{transform:rotateX(0);opacity:1}
+ 52%{transform:rotateZ(-8deg) rotateX(-31deg) rotateZ(8deg);opacity:1}
+ 63%,100%{transform:rotateZ(-8deg) rotateX(-111deg) rotateZ(8deg);opacity:0}
+}
+@keyframes lining-open{
+ 0%,48%{transform:translateY(2%);opacity:0}
+ 61%,78%{transform:translateY(0);opacity:1}
+ 91%,100%{opacity:0}
+}
+@keyframes pocket-clear{
+ 0%,47%{transform:none;opacity:0}
+ 52%,62%{transform:none;opacity:1}
+ 83%,100%{transform:translateY(38%);opacity:0}
+}
+@keyframes insert-rise{
+ 0%,50%{inset:35% 10% 17% 23%;transform:rotate(-10deg) translateY(19%);clip-path:inset(0 0 21% 0);opacity:0}
+ 58%{inset:32% 9% 17% 21%;transform:rotate(-10deg) translateY(11%);clip-path:inset(0 0 18% 0);opacity:1}
+ 70%{inset:20% 5% 19% 15%;transform:rotate(-9deg) translateY(0);clip-path:inset(0 0 5% 0);opacity:1}
+ 91%,100%{inset:0;transform:none;clip-path:inset(0);border-width:0;opacity:1}
+}
+@keyframes ganesh-dissolve{0%,89%{opacity:1}100%{opacity:0}}
+
+.opening-portrait{position:relative;height:100svh;min-height:420px;isolation:isolate;overflow:hidden;background:#182c23;color:#fff2d8;text-align:center}
+.portrait-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+.opening-portrait:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#121711b5 0%,#151f1680 15%,transparent 45% 64%,#09271b 100%)}
+.opening-portrait h2{position:absolute;left:15px;right:15px;top:10%;margin:0;display:flex;flex-direction:column;align-items:center;color:#fff0d0;font:500 clamp(2.95rem,12vw,4.8rem)/.95 var(--display);text-shadow:0 2px 12px #172017;outline:none}
+.opening-portrait h2 i{font:inherit;font-size:.45em;line-height:1.25;color:#ecd19c}
+:root[lang=mr] .opening-portrait h2{font-size:clamp(2.5rem,10.6vw,3.85rem);line-height:1.08}
+.opening-portrait .scroll{left:50%;transform:translateX(-50%);white-space:nowrap}
+.portrait-sample{position:absolute;bottom:108px;right:14px;padding:.28rem .52rem;background:#112e23cc;color:#fff2d7;border:1px solid #efdaa655;border-radius:20px;font-size:.73rem}
+.couple-gallery{padding-top:2.6rem;padding-bottom:2.4rem;scroll-margin-top:4rem}
+.sample-note{max-width:28ch;margin:.45rem auto 1.2rem;color:#69513c;font-size:.93rem}
+.couple-frame{position:relative;background:#efe2c4;border:1px solid #9b713f;border-radius:48% 48% 7px 7px / 14% 14% 7px 7px;padding:6px;overflow:hidden;box-shadow:0 9px 17px #6444252d}
+.couple-frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:inherit}
+.couple-frame figcaption{padding:.58rem .2rem .34rem;color:var(--wine);font-size:.92rem}
+.couple-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.85rem auto 0}
+.couple-choices button{border:1px solid #9b713f6c;background:#fbf4e0;color:#644033;border-radius:6px;overflow:hidden;padding:3px 3px 6px;font-size:.76rem;font-weight:600}
+.couple-choices button[aria-pressed=true]{border-color:#733933;color:#6b282f;background:#efd8bb;box-shadow:0 0 0 1px #874a3d inset}
+.couple-choices img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;object-position:50% 62%;margin-bottom:.25rem;border-radius:3px}
+@media(prefers-reduced-motion:reduce){.is-flipping .ganesh-opening,.is-flipping .ganesh-scene,.is-flipping .ganesh-front,.is-flipping .ganesh-inside,.is-flipping .envelope-lid,.is-flipping .envelope-lining,.is-flipping .envelope-pocket,.is-flipping .ganesh-insert{animation:none}}
+
+/* Keep faces clear of the title and use a simple print-style photo grid. */
+.ganesh-insert img,.portrait-image{object-position:57% 51%}
+.opening-portrait h2{top:7.5%;color:#fff5df;text-shadow:0 1px 7px #162e24,0 2px 18px #162e24}
+.opening-portrait:after{background:linear-gradient(180deg,#0b241fa6 0%,#203b3330 25%,transparent 46% 68%,#09271b 100%)}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:1.15rem auto 0}
+.photo-grid a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:3px;background:#877153;border:1px solid #a88a58}
+.photo-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-grid a[data-photo="green"] img{transform:none}
+.gallery-note{font-size:.83rem;color:#74553d;margin-top:.75rem}
+.photo-viewer{position:fixed;inset:0;margin:auto;padding:3rem .7rem .8rem;max-width:min(580px,94vw);max-height:92svh;width:100%;color:#fff1d1;background:#132d25;border:1px solid #9e7f48;border-radius:8px;overflow:auto}
+.photo-viewer::backdrop{background:#081810dc}
+.photo-viewer img{display:block;max-height:68svh;max-width:100%;object-fit:contain;margin:auto}
+.photo-close{position:absolute;right:.6rem;top:.45rem}
+.photo-controls{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.6rem}
+.photo-viewer button{min-height:40px;color:#fff1d1;background:#233f30;border:1px solid #a58b58;border-radius:22px;padding:.3rem .65rem;font-size:.83rem}
+.photo-viewer button:hover{background:#335545}.photo-controls span{font-size:.85rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.opening-portrait h2{font-size:clamp(2.5rem,11vw,3.25rem);line-height:1.1}
