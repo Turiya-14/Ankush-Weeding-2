@@ -1,8 +1,10 @@
 const en={photoEyebrow:'Ankush & Akanksha',photoTitle:'A few moments together',galleryHint:'Tap a photo to see it full size.',photoDialog:'Couple photograph',photoClose:'Close',photoPrevious:'Previous',photoNext:'Next',openingCard:'Wedding Invitation',flipInvitation:'Flip the invitation',invitation:'A wedding invitation',ankush:'Ankush',and:'&',akanksha:'Akanksha',opening:'Two families, one new beginning. Come share this day with us.',scroll:'Scroll to open',parentsIntro:'Together with our families',inviteCopy:'We invite you and your family to our wedding. We would be delighted to have your presence and blessings.',groomRelation:'Their eldest son',groomParents:'Smt. Mangal & Shri Balasaheb Sajan Kasar',groomTown:'Shevge Darna',brideRelation:'Their eldest daughter',brideParents:'Smt. Vaishali & Shri Sanjay Namdev Holkar',brideTown:'Lasalgaon',blessing:'With the blessings of our elders and our loved ones by our side.',eventNote:'A new chapter, with our loved ones beside us.',remember:'Save the date',save:'The wedding date',hint:'Scratch the heart to see the date.',weekday:'Thursday',day:'10',month:'December 2026',reveal:'Reveal the date',calendar:'Add to calendar',days:'Days',hours:'Hours',minutes:'Minutes',seconds:'Seconds',withLove:'With love',programme:'Wedding festivities',dateLong:'Thursday, 10 December 2026',mehndiTag:'Patterns in henna',mehndi:'Mehndi ceremony',mehndiVenue:'Saubhgyanage House, Casablanca, Ashtapad Phase 5, Lam Road, Deolali Camp',haldiTag:'A touch of turmeric',haldi:'Haldi ceremony',haldiDate:'Wednesday, 9 December 2026',haldiTime:'7:00 PM',wedding:'Wedding ceremony',weddingTime:'12:36 PM',welcome:'We look forward to celebrating with you',from:'The Kasar family',venue:'Venue',venueName:'Upasana Lawns',venueAddress:'Chhatrapati Sambhajinagar–Nashik Highway, Pimpalas (Ramache), Niphad taluka.',rsvp:'RSVP',mapCta:'Open in Google Maps',rsvpThanks:'Thank you! We look forward to celebrating with you.',patrikaCaption:'With your blessings, our new chapter begins.',top:'Back to top'};
-const $=s=>document.querySelector(s), root=document.documentElement, strings=[...document.querySelectorAll('[data-t]')], original=strings.map(n=>n.innerHTML);
+const mr={"openingCard":"शुभविवाहाचे निमंत्रण","flipInvitation":"पत्रिका उलटवा","ankush":"अंकुश","and":"आणि","akanksha":"आकांक्षा","scroll":"खाली सरकवा","invitation":"सप्रेम विवाह निमंत्रण","opening":"दोन कुटुंबे, एक नवे नाते.<br>या आनंदात आपणही सहभागी व्हावे.","patrikaCaption":"तुमच्या आशीर्वादांसह, आमच्या नव्या वाटेवर","groomParents":"सौ. मंगल व श्री. बाळासाहेब सजन कासार","groomRelation":"यांचे ज्येष्ठ चिरंजीव","groomTown":"शेवगेदारणा","brideParents":"सौ. वैशाली व श्री. संजय नामदेव होळकर","brideRelation":"यांचे ज्येष्ठ कन्या","brideTown":"लासलगांव","blessing":"ज्येष्ठांच्या आशीर्वादाने, आप्तांच्या साक्षीने.","parentsIntro":"दोन्ही कुटुंबांच्या वतीने","inviteCopy":"आमच्या शुभविवाहास आपण सहकुटुंब उपस्थित राहून वधू-वरांना आशीर्वाद द्यावेत, ही नम्र विनंती.","remember":"दिवस लक्षात ठेवा","save":"लग्नाची तारीख","hint":"तारीख पाहण्यासाठी हृदयावर बोट फिरवा.","weekday":"गुरुवार","day":"१०","month":"डिसेंबर २०२६","reveal":"तारीख पाहा","calendar":"दिनदर्शिकेत जतन करा","days":"दिवस","hours":"तास","minutes":"मिनिटे","seconds":"सेकंद","withLove":"स्नेहपूर्वक निमंत्रण","programme":"विवाहाचे कार्यक्रम","mehndiTag":"मेंदीची नक्षी","mehndi":"मेंदी समारंभ","mehndiVenue":"सौभाग्यनगर हाऊस, कासाब्लांका, अष्टपद फेज ५, लाम रोड, देवळाली कॅम्प","haldiTag":"हळदीचा रंग","haldi":"हळद समारंभ","haldiDate":"बुधवार, ९ डिसेंबर २०२६","haldiTime":"सायंकाळी ७:०० वा.","venueName":"उपासना लॉन्स","wedding":"शुभविवाह","dateLong":"गुरुवार, १० डिसेंबर २०२६","weddingTime":"दुपारी १२:३६ वा.","eventNote":"आप्तांच्या शुभेच्छांनी नव्या प्रवासाची सुरुवात.","photoEyebrow":"अंकुश आणि आकांक्षा","photoTitle":"आमचे काही क्षण","galleryHint":"छायाचित्र मोठे करून पाहण्यासाठी त्यावर स्पर्श करा.","photoDialog":"छायाचित्र","photoClose":"बंद करा","photoPrevious":"मागील","photoNext":"पुढील","welcome":"आपली उपस्थिती हाच आमचा आनंद","from":"समस्त कासार परिवार","venue":"विवाहस्थळ","venueAddress":"छत्रपती संभाजीनगर–नाशिक हायवे, पिंपळस (रामाचे), ता. निफाड.","mapCta":"Google Maps वर पाहा","rsvp":"उपस्थिती कळवा","rsvpThanks":"धन्यवाद! हा आनंद आपल्यासोबत साजरा करण्यास आम्ही उत्सुक आहोत.","top":"सुरुवातीला जा"};
+const $=s=>document.querySelector(s), root=document.documentElement, strings=[...document.querySelectorAll('[data-t]')];
 const hint=$('#hint'), card=$('#heart'), date=$('#date'), foil=$('#foil'), ctx=foil.getContext('2d'), reveal=$('#reveal'), countdown=$('#count'), calendar=$('#calendar'), music=$('#music');
 const track=$('#wedding-track');
-let language='mr', exposed=false, pointer=null, scratched=0;
+const defaultLanguage='en';
+let language=defaultLanguage, exposed=false, pointer=null, scratched=0;
 const heartPath=new Path2D('M160 64C124 14 43 28 34 83 24 140 68 185 160 240 252 185 296 140 286 83 277 28 196 14 160 64Z');
 function paintFoil(){
  if(exposed||!ctx)return;
@@ -10,7 +12,7 @@ function paintFoil(){
  g.addColorStop(0,'#b78643');g.addColorStop(.42,'#f2d88f');g.addColorStop(.65,'#e9bd68');g.addColorStop(1,'#b67b3d');ctx.fillStyle=g;ctx.fillRect(0,0,320,275);
  ctx.strokeStyle='#fff4bf6b';ctx.lineWidth=1;
  for(let i=-90;i<330;i+=4){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+124,275);ctx.stroke();}
- ctx.fillStyle='#63391d';ctx.textAlign='center';ctx.font=language==='mr'?'18px "Noto Sans Devanagari",sans-serif':'20px Poppins,sans-serif';ctx.fillText(language==='mr'?'शुभविवाह':'Save the date',160,133);ctx.fillText('✦',160,159);ctx.restore();scratched=0;
+ ctx.fillStyle='#63391d';ctx.textAlign='center';ctx.font=language==='mr'?'18px "Noto Sans Devanagari",sans-serif':'20px "Fraunces",serif';ctx.fillText(language==='mr'?'शुभविवाह':'Save the date',160,133);ctx.fillText('✦',160,159);ctx.restore();scratched=0;
 }
 function openDate(){
  if(exposed)return;exposed=true;throwPetals();card.classList.add('is-revealed');foil.hidden=true;date.removeAttribute('aria-hidden');countdown.removeAttribute('aria-hidden');calendar.hidden=false;reveal.setAttribute('aria-expanded','true');showRevealed();tick();
@@ -51,7 +53,7 @@ function tick(){
 }
 function choose(lang){
  language=lang;root.lang=lang;document.title=lang==='mr'?'अंकुश आणि आकांक्षा · शुभविवाह':'Ankush & Akanksha · Wedding Invitation';
- strings.forEach((n,i)=>{if(lang==='en')n.textContent=en[n.dataset.t]??n.textContent;else n.innerHTML=original[i];});
+ strings.forEach(n=>{if(lang==='en')n.textContent=en[n.dataset.t]??n.textContent;else n.innerHTML=mr[n.dataset.t]??n.innerHTML;});
  document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang))); translatePhotoAlt(lang);
  setMusicLabel();if(!exposed)paintFoil();showRevealed();tick();
 }
@@ -94,9 +96,10 @@ const altEnglish={
  greenAlt:'Ankush and Akanksha in a garden',
  celebrateAlt:'Ankush and Akanksha beneath falling petals'
 };
-const photoAlts=[...document.querySelectorAll('[data-alt]')].map(img=>[img,img.alt]);
+const altMarathi={"revealAlt":"अंकुश आणि आकांक्षा तलावाकाठी","patrikaAlt":"हिरवळीच्या वाटेवर अंकुश आणि आकांक्षा","closeAlt":"एकमेकांच्या मिठीत अंकुश आणि आकांक्षा","walkAlt":"चालताना एकमेकांकडे पाहणारे अंकुश आणि आकांक्षा","greenAlt":"हिरवळीच्या पार्श्वभूमीवर अंकुश आणि आकांक्षा","celebrateAlt":"फुलांच्या वर्षावात अंकुश आणि आकांक्षा"};
+const photoAlts=[...document.querySelectorAll('[data-alt]')];
 function translatePhotoAlt(lang){
- for(const [img,originalAlt] of photoAlts)img.alt=lang==='en'?altEnglish[img.dataset.alt]:originalAlt;
+ for(const img of photoAlts)img.alt=(lang==='en'?altEnglish:altMarathi)[img.dataset.alt]??img.alt;
 }
 const photoLinks=[...document.querySelectorAll('.photo-grid a')], viewer=$('#photo-viewer'), largePhoto=$('#photo-full');
 let photoIndex=0, photoTrigger=null;
@@ -124,6 +127,6 @@ choose(language);
 document.fonts?.ready.then(()=>{if(!exposed&&!scratched)paintFoil();});
 setInterval(tick,1000);
 
-window.addEventListener('pageshow',event=>{if(event.persisted)choose('mr');});
+window.addEventListener('pageshow',event=>{if(event.persisted)choose(defaultLanguage);});
 
-if (document.fonts) Promise.all([document.fonts.load('18px "Noto Sans Devanagari"','शुभविवाह'),document.fonts.load('20px Poppins','Save the date')]).then(()=>{if(!pointer&&!scratched)paintFoil();}).catch(()=>{});
+if (document.fonts) Promise.all([document.fonts.load('18px "Noto Sans Devanagari"','शुभविवाह'),document.fonts.load('20px Fraunces','Save the date')]).then(()=>{if(!pointer&&!scratched)paintFoil();}).catch(()=>{});
